@@ -56,10 +56,7 @@ def _cargar_modelo():
         with sin_ruido():
             return WhisperModel(MODELO, device=device, compute_type=compute_type)
 
-    raise NotImplementedError(
-        f"Backend '{BACKEND}' no implementado. Escribid aquí la carga de "
-        "vuestro modelo y devolved el objeto correspondiente."
-    )
+    raise ValueError(f"Backend '{BACKEND}' no soportado.")
 
 
 def _en_blackwell() -> bool:
@@ -87,7 +84,7 @@ def _transcribir(modelo, ruta_audio: str) -> str:
             segmentos, _ = modelo.transcribe(ruta_audio, language=IDIOMA, beam_size=5)
             return " ".join(s.text for s in segmentos).strip()
 
-    raise NotImplementedError(f"Backend '{BACKEND}' no implementado.")
+    raise ValueError(f"Backend '{BACKEND}' no soportado.")
 
 
 def transcribe(ruta_audio: str) -> str:
